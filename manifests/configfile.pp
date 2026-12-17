@@ -40,6 +40,5 @@ define vector::configfile (
     content => $file_content,
     mode    => '0644',
     require => File[$vector::setup::topology_files_dir],
-    notify  => Class['vector::service'],
   }
 }

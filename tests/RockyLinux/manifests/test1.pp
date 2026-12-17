@@ -18,14 +18,8 @@ vector::source { 'file':
   },
 }
 
-vector::sink { 'kafka':
-  type       => 'kafka',
+vector::sink { 'null':
+  type       => 'blackhole',
   inputs     => ['file'],
-  parameters => {
-    bootstrap_servers => '10.14.22.123:9092,10.14.23.332:9092',
-    topic             => 'topic-1234',
-    encoding          => {
-      codec => 'json',
-    },
-  },
+  parameters => {},
 }

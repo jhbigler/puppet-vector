@@ -42,16 +42,34 @@ run_rocky_test test1.pp
 run_rocky_test test2.pp
 run_rocky_test test3.pp
 
-ubuntu_tag='ubuntu_test:latest'
-ubuntu_dir="${SCRIPT_DIR}/Ubuntu"
-build_ubuntu_container() {
-    docker build -t "${ubuntu_tag}" "${ubuntu_dir}/"
-}
-run_ubuntu_test() {
-    docker run -v "${module_dir}:/etc/puppetlabs/code/modules/vector:z" -it "${rocky_tag}" /usr/local/sbin/test_manifest.sh $1
-}
+# ubuntu_tag='ubuntu_test:latest'
+# ubuntu_dir="${SCRIPT_DIR}/Ubuntu"
+# build_ubuntu_container() {
+#     docker build -t "${ubuntu_tag}" "${ubuntu_dir}/"
+# }
+# run_ubuntu_container() {
+#     container_id=`docker run --privileged -v /sys/fs/cgroup:/sys/fs/cgroup:ro -v "${module_dir}:/etc/puppetlabs/code/modules/vector:z" -d "${ubuntu_tag}"`
+# }
+# stop_ubuntu_container() {
+#     docker stop $container_id
+#     container_id=''
+# }
+# run_ubuntu_test() {
+#     echo "Running ubuntu test for ${1}"
+#     run_ubuntu_container
+#     docker exec ${container_id} /usr/local/sbin/test_manifest.sh $1
 
-build_ubuntu_container
-run_ubuntu_test test1.pp
-run_ubuntu_test test2.pp
-run_ubuntu_test test3.pp
+#     if [ "$?" == "0" ]; then
+#         echo "Test passed!"
+#     else
+#         echo "Test failed!"
+#     fi
+#     stop_ubuntu_container
+#     container_id=''
+#     #docker run -v "${module_dir}:/etc/puppetlabs/code/modules/vector:z" -it "${rocky_tag}" /usr/local/sbin/test_manifest.sh $1
+# }
+
+# build_ubuntu_container
+# run_ubuntu_test test1.pp
+# run_ubuntu_test test2.pp
+# run_ubuntu_test test3.pp

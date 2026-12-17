@@ -79,6 +79,7 @@ The following parameters are available in the `vector` class:
 * [`service_ensure`](#-vector--service_ensure)
 * [`service_enabled`](#-vector--service_enabled)
 * [`service_restart`](#-vector--service_restart)
+* [`notify_on_config_change`](#-vector--notify_on_config_change)
 * [`environment_file`](#-vector--environment_file)
 * [`global_options`](#-vector--global_options)
 * [`environment_vars`](#-vector--environment_vars)
@@ -87,7 +88,6 @@ The following parameters are available in the `vector` class:
 * [`transforms`](#-vector--transforms)
 * [`sinks`](#-vector--sinks)
 * [`systemd_dropins`](#-vector--systemd_dropins)
-* [`notify_on_config_change`](#-vector--notify_on_config_change)
 
 ##### <a name="-vector--version"></a>`version`
 
@@ -199,6 +199,12 @@ Used in the generated systemd unit file, default always
 
 Default value: `'always'`
 
+##### <a name="-vector--notify_on_config_change"></a>`notify_on_config_change`
+
+Data type: `Boolean`
+
+Whether to notify the service when a config file changes
+
 ##### <a name="-vector--environment_file"></a>`environment_file`
 
 Data type: `String`
@@ -260,12 +266,6 @@ Data type: `Hash`
 Hash of vector::systemd_dropin instances to create
 
 Default value: `{}`
-
-##### <a name="-vector--notify_on_config_change"></a>`notify_on_config_change`
-
-Data type: `Boolean`
-
-
 
 ### <a name="vector--configure"></a>`vector::configure`
 
@@ -503,13 +503,13 @@ What format to dump the $data parameter as (json, toml, yaml, yml)
 
 defines a valid value for the 'enabled' parameter for the vector systemd service
 
-Alias of `Variant[Enum['manual','mask','delayed'], Boolean]`
+Alias of `Optional[Variant[Enum['manual','mask','delayed'],Boolean]]`
 
 ### <a name="Vector--Ensure"></a>`Vector::Ensure`
 
 defines a valid value for the vector systemd service 'ensure' parameter
 
-Alias of `Variant[Enum['running','stopped'], Boolean]`
+Alias of `Optional[Variant[Enum['running','stopped'],Boolean]]`
 
 ### <a name="Vector--ValidConfigFormat"></a>`Vector::ValidConfigFormat`
 

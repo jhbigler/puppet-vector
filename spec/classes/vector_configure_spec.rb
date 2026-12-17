@@ -41,9 +41,6 @@ describe 'vector::configure' do
                     EOS
             )
 
-      is_expected.to contain_file('/etc/systemd/system/vector.service.d')
-        .with_ensure('directory')
-        .with_purge(true)
     end
   end
 
@@ -51,7 +48,7 @@ describe 'vector::configure' do
     let(:facts) { { os: { 'family' => 'Debian' } } }
     let(:pre_condition) do
       <<~EOS
-                class { 'vector':#{' '}
+                class { 'vector':
                     environment_vars => {
                         'HTTPS_PROXY' => 'http://my_proxy.com:3800'
                     }
@@ -76,7 +73,7 @@ describe 'vector::configure' do
     end
 
     it do
-      expect(catalogue.resource('file', '/etc/systemd/system/vector.service')).to be_nil
+      expect(catalogue.resource('systemd::unit_file', 'vector.service')).to be_nil
     end
   end
 
@@ -90,7 +87,7 @@ describe 'vector::configure' do
     end
 
     it do
-      is_expected.to contain_file('/etc/systemd/system/vector.service')
+      is_expected.to contain_systemd__unit_file('vector.service')
         .with_content(%r{^Restart=on-failure$})
     end
   end
@@ -132,7 +129,6 @@ describe 'vector::configure' do
       is_expected.to contain_vector__systemd_dropin('01-resource-limits')
         .with_content('foo')
         .that_notifies('Service[vector]')
-        .that_requires('File[/etc/systemd/system/vector.service.d]')
         
       is_expected.to contain_vector__source('logfiles')
         .with_type('file')
@@ -143,7 +139,7 @@ describe 'vector::configure' do
         .with_format('json')
         .that_notifies('Service[vector]')
 
-      is_expected.to contain_file('/etc/systemd/system/vector.service.d/01-resource-limits.conf')
+      is_expected.to contain_systemd__dropin_file('vector-01-resource-limits')
       is_expected.to contain_file('/etc/vector/configs/sources/logfiles.toml')
       is_expected.to contain_file('/etc/vector/configs/sinks/elasticsearch.json')
     end

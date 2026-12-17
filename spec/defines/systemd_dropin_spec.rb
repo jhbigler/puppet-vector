@@ -21,7 +21,7 @@ describe 'vector::systemd_dropin' do
     end
 
     it do 
-      is_expected.to contain_file('/etc/systemd/system/vector.service.d/10-resource-limits.conf')
+      is_expected.to contain_systemd__dropin_file('vector-10-resource-limits')
         .with_content(content)
     end
 

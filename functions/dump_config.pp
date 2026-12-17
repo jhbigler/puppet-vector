@@ -12,8 +12,8 @@ function vector::dump_config(
   Vector::ValidConfigFormat $format = 'toml',
 ) >> String {
   case $format {
-    /ya?ml/ : { to_yaml($data) }
-    'toml'  : { to_toml($data) }
-    default : { to_json($data) }
+    /ya?ml/ : { stdlib::to_yaml($data) }
+    'toml'  : { stdlib::to_toml($data) }
+    default : { stdlib::to_json($data) }
   }
 }

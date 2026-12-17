@@ -9,7 +9,7 @@ class vector::configure {
   file { $global_opts_file:
     ensure  => file,
     mode    => '0664',
-    content => to_yaml($vector::global_options + { 'data_dir' => $vector::data_dir }),
+    content => stdlib::to_yaml($vector::global_options + { 'data_dir' => $vector::data_dir }),
     notify  => Class['vector::service'],
   }
 
@@ -25,23 +25,14 @@ class vector::configure {
   }
 
   if $vector::manage_systemd {
-    $systemd_service_file = "/etc/systemd/system/${vector::service_name}.service"
+    include systemd
 
-    file { $systemd_service_file:
-      ensure  => file,
+    systemd::unit_file{ "${vector::service_name}.service":
       content => epp('vector/vector.service.epp'),
       notify  => Class['vector::service'],
     }
 
-    $systemd_dropin_dir = "${systemd_service_file}.d"
-
-    file { $systemd_dropin_dir:
-      ensure  => directory,
-      recurse => true,
-      purge   => true,
-    }
-
-    File[$systemd_dropin_dir] -> Vector::Systemd_dropin<||> ~> Class['vector::service']
+    Vector::Systemd_dropin<||> ~> Class['vector::service']
 
     create_resources(vector::systemd_dropin, $vector::systemd_dropins)
   }

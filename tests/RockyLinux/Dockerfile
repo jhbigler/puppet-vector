@@ -11,20 +11,13 @@ FROM eniocarboni/docker-rockylinux-systemd:8
 # rm -f /lib/systemd/system/basic.target.wants/*;\
 # rm -f /lib/systemd/system/anaconda.target.wants/*;
 
-RUN cat <<EOF > /etc/yum.repos.d/vector.repo
-[vector]
-name = Vector
-baseurl = https://yum.vector.dev/stable/vector-0/\$basearch/
-enabled=1
-gpgcheck=1
-repo_gpgcheck=1
-gpgkey=https://keys.datadoghq.com/DATADOG_RPM_KEY_CURRENT.public
-       https://keys.datadoghq.com/DATADOG_RPM_KEY_B01082D3.public
-       https://keys.datadoghq.com/DATADOG_RPM_KEY_FD4BF915.public
-EOF
-RUN rpm -i https://yum.puppet.com/puppet7-release-el-8.noarch.rpm
+RUN curl -fsSL --proto '=https' --proto-redir '=https' \
+  https://install.datadoghq.com/vector/setup.sh \
+  -o vector-setup.sh && bash vector-setup.sh
+RUN dnf install -y https://yum.puppet.com/puppet7-release-el-8.noarch.rpm # https://yum.puppet.com/puppet-tools-release-el-8.noarch.rpm
 RUN dnf install -y puppet-agent procps
-RUN /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 8.1.0
+RUN /opt/puppetlabs/bin/puppet module install puppetlabs-stdlib --version 9.0.0
+RUN /opt/puppetlabs/bin/puppet module install puppet-systemd
 COPY test_manifest.sh /usr/local/sbin
 RUN chmod +x /usr/local/sbin/test_manifest.sh
 

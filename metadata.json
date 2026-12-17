@@ -1,6 +1,6 @@
 {
   "name": "jhbigler-vector",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "author": "jhbigler",
   "summary": "Installs and configures Vector",
   "license": "Apache-2.0",
@@ -9,7 +9,11 @@
   "dependencies": [
     {
       "name": "puppetlabs/stdlib",
-      "version_requirement": ">= 8.1.0"
+      "version_requirement": ">= 9.0.0"
+    },
+    {
+      "name": "puppet-systemd",
+      "version_requirement": ">= 3.1.0"
     }
   ],
   "operatingsystem_support": [
@@ -29,7 +33,8 @@
       "operatingsystem": "RedHat",
       "operatingsystemrelease": [
         "7",
-        "8"
+        "8",
+        "9"
       ]
     },
     {

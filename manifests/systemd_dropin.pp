@@ -14,10 +14,12 @@ define vector::systemd_dropin (
   Optional[String] $content  = undef,
 ) {
   if $vector::manage_systemd {
-    file { "${vector::configure::systemd_dropin_dir}/${title}.conf":
-      ensure  => file,
-      source  => $source,
-      content => $content,
+    systemd::dropin_file {"vector-${title}":
+      ensure   => present,
+      unit     => "${vector::service_name}.service",
+      filename => "${title}.conf",
+      source   => $source,
+      content  => $content,
     }
   }
 }

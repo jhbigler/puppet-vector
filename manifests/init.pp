@@ -51,6 +51,8 @@
 #   Used in the 'service' resource for vector, default true
 # @param service_restart
 #   Used in the generated systemd unit file, default always
+# @param notify_on_config_change
+#   Whether to notify the service when a config file changes
 # @param environment_file
 #   Location of the environment file for Vector
 # @param global_options
